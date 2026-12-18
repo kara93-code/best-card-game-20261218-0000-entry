@@ -38,6 +38,7 @@ function playCard(index) {
     if (ev.type === 'played') showPlayed(ev.id, duel.lanterns);
     if (ev.type === 'damage' && ev.amount > 0) { floater('-' + ev.amount, 150, 150, ''); sfx.hit(); shake('opponent-portrait'); }
     if (ev.type === 'damage' && ev.amount === 0 && ev.blocked) floater('BLOCKED', 120, 150, 'block');
+    if (ev.type === 'ignition') { floater('FLARE -' + ev.amount, 500, 300, ''); sfx.lantern(); }
     if (ev.type === 'lantern') { floater('\u{1F3EE} +' + ev.amount, 560, 86, ''); sfx.lantern(); }
     if (ev.type === 'block') { floater('\u{1F6E1} +' + ev.amount, 90, 470, 'block'); sfx.block(); }
     if (ev.type === 'heal' && ev.amount > 0) { floater('+' + ev.amount + ' \u2665', 90, 470, 'heal'); sfx.heal(); }
@@ -121,6 +122,14 @@ if (shot) {
     showScreen('duel');
     renderDuel(duel, playCard);
     if (posed.playedId) showPlayed(posed.playedId, duel.lanterns);
+    if (posed.selectedIndex != null) {
+      const el = document.querySelectorAll('#player-hand .card')[posed.selectedIndex];
+      if (el) { el.classList.add('selected'); const badge = document.createElement('div'); badge.className = 'damage-preview'; badge.textContent = posed.previewText; el.appendChild(badge); }
+      const arrow = document.getElementById('target-arrow');
+      document.getElementById('stage').appendChild(arrow);
+      arrow.textContent = '\u2B06';
+      arrow.classList.add('show');
+    }
     if (posed.floaterText) floater(posed.floaterText, 150, 140, '');
   }
 }

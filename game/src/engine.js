@@ -47,7 +47,12 @@ export class Duel {
     this.combo = 0;
     this.log = [];
     this.over = null;               // 'win' | 'loss'
-    this.drawCards(5);
+    // Opening hand always teaches the hook: light lanterns, then strike harder.
+    for (const id of ['kindle', 'spark']) {
+      const at = this.drawPile.indexOf(id);
+      if (at >= 0) this.hand.push(this.drawPile.splice(at, 1)[0]);
+    }
+    this.drawCards(5 - this.hand.length);
     this.say('<b>' + this.keeper.name + '</b> takes the far chair.');
     this.say('Light lanterns: Ember strikes grow <b>+1</b> each.');
   }
@@ -134,6 +139,13 @@ export class Duel {
     if (card.draw) this.drawCards(card.draw);
     if (card.energy) this.energy += card.energy;
     this.discard.push(id);
+    // Ignition: every third card in a turn, the lit lanterns flare back.
+    if (!this.over && this.combo % 3 === 0) {
+      const flare = Math.max(3, this.lanterns);
+      const dealt = this.hurtFoe(flare, events, 'Ignition');
+      events.push({ type: 'ignition', amount: dealt });
+      this.say('<b>IGNITION \u00D73</b> — lanterns flare for <b>' + dealt + '</b>!');
+    }
     return events;
   }
 

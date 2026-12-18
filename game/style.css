@@ -60,7 +60,7 @@ html,body{height:100%;background:#0b0714;overflow:hidden;font-family:Georgia,'Ti
 /* arena */
 #arena{position:absolute;top:296px;left:0;right:0;height:150px;z-index:3}
 #arena::before{content:"";position:absolute;left:50%;top:50%;width:860px;height:196px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#6d2a3a 0%,#4c1a2c 62%,#33101f 100%);border:5px solid #8a4a2a;box-shadow:inset 0 0 60px rgba(0,0,0,.65),0 18px 34px rgba(0,0,0,.5)}
-#played-card{position:absolute;left:400px;top:-8px;z-index:4}
+#played-card{position:absolute;left:322px;top:-8px;z-index:4}
 #arena-center{position:absolute;left:50%;top:34px;transform:translateX(-50%);text-align:center;z-index:4}
 #turn-banner{font-size:31px;font-weight:bold;letter-spacing:4px;color:#ffe9b8;text-shadow:0 0 18px rgba(255,150,50,.8)}
 #combo-meter{margin-top:6px;font-size:19px;font-weight:bold;color:#ffb36b;background:rgba(16,6,26,.7);border-radius:999px;padding:4px 18px;display:inline-block}
@@ -126,3 +126,22 @@ html,body{height:100%;background:#0b0714;overflow:hidden;font-family:Georgia,'Ti
 #reward-cards .card:hover{transform:translateY(-16px) scale(1.07)}
 #reward-cards .card.chosen{outline:5px solid #ffd98a;transform:translateY(-16px) scale(1.07)}
 #btn-next{margin-top:26px}
+/* R2: richer card art, table props, life bars, targeting */
+.card .art{position:relative;overflow:hidden}
+.card .art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.16) 0 7px,transparent 7px 16px)}
+.card .art-icon{font-size:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));z-index:1}
+.card.mini .art-icon{font-size:38px}
+.life-bar{width:128px;height:13px;margin:8px auto 4px;background:rgba(0,0,0,.55);border:2px solid rgba(255,217,138,.7);border-radius:999px;overflow:hidden}
+.life-bar.wide{width:170px;margin:0 0 5px}
+.life-fill{height:100%;background:linear-gradient(90deg,#ff9d4d,#ffd98a)}
+.life-fill.foe{background:linear-gradient(90deg,#e5484d,#ff8a7a)}
+.pile{position:absolute;top:18px;width:74px;height:102px;border-radius:10px;border:3px solid #d9a45c;background:repeating-linear-gradient(45deg,#4a1c5c 0 10px,#38134a 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;color:#ffd98a;box-shadow:0 8px 16px rgba(0,0,0,.55);z-index:4}
+.pile small{font-size:12px;font-weight:bold;letter-spacing:1px;margin-top:4px}
+#deck-pile{left:238px}
+#discard-pile{left:878px;background:repeating-linear-gradient(45deg,#5c2a1c 0 10px,#47200f 10px 20px)}
+#candle-cluster{position:absolute;left:50%;top:96px;transform:translateX(-50%);font-size:30px;letter-spacing:8px;filter:drop-shadow(0 0 14px rgba(255,170,70,.9));z-index:4}
+#target-arrow{position:absolute;left:748px;top:196px;font-size:66px;color:#ffd98a;text-shadow:0 0 18px rgba(255,150,50,.95);z-index:30;display:none}
+#target-arrow.show{display:block;animation:arrowBob .7s ease-in-out infinite alternate}
+@keyframes arrowBob{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+#player-hand .card.selected{transform:translateY(-52px) scale(1.14) rotate(0deg)!important;outline:5px solid #ffd98a;z-index:21}
+.damage-preview{position:absolute;top:-20px;right:-16px;background:#b63c10;color:#ffe9b8;border:3px solid #ffd98a;border-radius:999px;font-size:19px;font-weight:bold;padding:3px 13px;z-index:4;box-shadow:0 6px 14px rgba(0,0,0,.5)}

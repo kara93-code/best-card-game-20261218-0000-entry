@@ -20,12 +20,13 @@ export function applyShot(name, seed) {
     duel.combo = 3;
     duel.foeHand = 5;
     duel.hand = ['cinder', 'aegis', 'flare', 'eclipse', 'kindle'];
+    duel.discard = ['kindle', 'spark', 'mistveil', 'aegis', 'thornlash', 'moonswap'];
     duel.log = [
       '<b>Kindle</b> lit 2 lanterns — <b>7/12</b> glowing.',
       '<b>Cinder Arc</b> hits for <b>14</b> (incl. +7 lanterns).',
-      'Sister Vela guards her candles.',
+      '<b>IGNITION \u00D73</b> — lanterns flare for <b>7</b>!',
     ];
-    return { campaign, duel, playedId: 'cinder', floaterText: '-14' };
+    return { campaign, duel, playedId: 'cinder', floaterText: '-14', selectedIndex: 2, previewText: 'DEALS 12' };
   }
 
   if (name === 'win') {

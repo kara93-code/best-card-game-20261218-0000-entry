@@ -29,7 +29,7 @@ export function cardElement(id, lanternsLit, opts) {
     '<div class="cost">' + card.cost + '</div>' +
     '<div class="suit-tag">' + suit.glyph + '</div>' +
     '<div class="card-name">' + card.name + '</div>' +
-    '<div class="art"><span>' + suit.glyph + '</span><small>' + suit.label + '</small></div>' +
+     '<div class="art"><span class="art-icon">' + (card.icon || suit.glyph) + '</span><small>' + suit.glyph + ' ' + suit.label + '</small></div>' +
     '<div class="card-text">' + card.text + '</div>' +
     '<div class="big-value">' + shownValue(card, lanternsLit) + (bonus ? '<span style="font-size:20px;color:#b63c10">' + bonus + '</span>' : '') + '</div>' +
     ((opts && opts.key) ? '<div class="key-hint">' + opts.key + '</div>' : '');
@@ -71,6 +71,7 @@ export function renderDuel(duel, onPlay) {
     '<div class="portrait-face" style="background:' + duel.keeper.skin + '">' +
     '<div class="portrait-hat">' + duel.keeper.hat + '</div>' +
     '<div class="eyes">\u2022 \u2022</div><div class="mouth">' + duel.keeper.mouth + '</div></div>' +
+    '<div class="life-bar"><div class="life-fill foe" style="width:' + Math.round(100 * duel.foeLife / duel.foeMax) + '%"></div></div>' +
     '<span class="life-badge"><span class="heart">\u2665</span> ' + duel.foeLife + ' / ' + duel.foeMax + '</span>' +
     (duel.foeBlock ? '<span class="block-badge">\u{1F6E1} ' + duel.foeBlock + '</span>' : '');
 
@@ -88,10 +89,12 @@ export function renderDuel(duel, onPlay) {
   $('intent-box').innerHTML = '<div class="intent-label">NEXT INTENT</div><div class="intent-main">' + intent.main + '</div><div class="intent-sub">' + intent.sub + '</div>';
 
   $('turn-banner').textContent = duel.over ? (duel.over === 'win' ? 'KEEPER DOWN!' : 'THE LIGHTS GO OUT') : 'YOUR TURN';
-  $('combo-meter').textContent = 'Combo \u00D7' + duel.combo + ' \u00B7 Deck ' + c.deck.length + ' cards';
+  $('combo-meter').textContent = 'Combo \u00D7' + duel.combo + ' \u00B7 Ignition at \u00D73 = FLARE ' + Math.max(3, duel.lanterns) + ' \u00B7 Deck ' + c.deck.length;
+  $('deck-pile').innerHTML = '\u{1F3EE}<small>DECK ' + duel.drawPile.length + '</small>';
+  $('discard-pile').innerHTML = '\u2726<small>USED ' + duel.discard.length + '</small>';
   $('log-box').innerHTML = duel.log.map((l) => '<div>' + l + '</div>').join('');
 
-  $('player-life').innerHTML = '<span class="life-badge"><span class="heart">\u2665</span> ' + c.playerLife + ' / ' + c.playerMax + '</span>' +
+  $('player-life').innerHTML = '<div class="life-bar wide"><div class="life-fill" style="width:' + Math.round(100 * c.playerLife / c.playerMax) + '%"></div></div>' + '<span class="life-badge"><span class="heart">\u2665</span> ' + c.playerLife + ' / ' + c.playerMax + '</span>' +
     (duel.playerBlock ? '<span class="block-badge">\u{1F6E1} ' + duel.playerBlock + '</span>' : '');
   const energy = $('candle-energy');
   energy.innerHTML = '<span>\u{1F56F}</span>';
