@@ -18,6 +18,7 @@ export function applyShot(name, seed) {
     duel.foeBlock = 0;
     duel.playerBlock = 6;
     duel.combo = 3;
+    duel.moveIndex = 2; // next intent: Snuff the Row
     duel.foeHand = 5;
     duel.hand = ['cinder', 'aegis', 'flare', 'eclipse', 'kindle'];
     duel.discard = ['kindle', 'spark', 'mistveil', 'aegis', 'thornlash', 'moonswap'];

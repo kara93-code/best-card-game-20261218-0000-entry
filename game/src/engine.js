@@ -57,7 +57,14 @@ export class Duel {
     this.say('Light lanterns: Ember strikes grow <b>+1</b> each.');
   }
 
-  get intent() { return this.keeper.moves[this.moveIndex % this.keeper.moves.length]; }
+  get intent() {
+    const move = this.keeper.moves[this.moveIndex % this.keeper.moves.length];
+    // Enrage: a keeper under 30% life hits harder, telegraphed in the intent.
+    if ((move.kind === 'strike' || move.kind === 'double') && this.foeLife <= Math.floor(this.foeMax * 0.3)) {
+      return { ...move, value: move.value + 3, label: move.label + ' — ENRAGED' };
+    }
+    return move;
+  }
   get isQueen() { return this.c.keeperIndex === 5; }
 
   say(html) { this.log.push(html); if (this.log.length > 5) this.log.shift(); }
@@ -168,6 +175,11 @@ export class Duel {
       this.foeBlock += value;
       events.push({ type: 'foeblock', amount: value });
       this.say('<b>' + move.label + '</b> — she gains ' + value + ' block.');
+    } else if (move.kind === 'snuff') {
+      const lost = Math.min(value, this.lanterns);
+      this.lanterns -= lost;
+      events.push({ type: 'snuff', amount: lost });
+      this.say('<b>' + move.label + '</b> — ' + lost + ' lanterns go dark! Ember bonus drops.');
     } else if (move.kind === 'drain') {
       const dealt = this.hurtPlayer(value, 'drain', events);
       this.drainNext = true;
