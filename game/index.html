@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER DUEL — 12 Lanterns, One Table</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Ember Duel card game">
+  <div id="market-bg"></div>
+  <div id="string-lights"></div>
+
+  <section id="screen-title" class="screen">
+    <div class="title-lanterns" id="title-lanterns"></div>
+    <p class="kicker">THE NIGHT MARKET CARD TABLE</p>
+    <h1>EMBER<br>DUEL</h1>
+    <p class="title-strip">6 Keepers &middot; 12 Lanterns &middot; 20 Life</p>
+    <p class="title-rule">Light lanterns. Every lit lantern makes your Ember cards hit <b>+1</b> harder — the table remembers.</p>
+    <div class="title-cards" id="title-cards"></div>
+    <button id="btn-start" class="big-btn">Sit at the table &#9654;</button>
+    <p class="keys">Mouse: click a card &nbsp;&middot;&nbsp; Keys <b>1–7</b> play &nbsp;&middot;&nbsp; <b>E</b> end turn &nbsp;&middot;&nbsp; <b>M</b> mute</p>
+  </section>
+
+  <section id="screen-duel" class="screen hidden">
+    <header id="duel-top">
+      <div class="keeper-chip" id="keeper-chip"></div>
+      <div id="campaign-track"></div>
+      <div id="round-chip">ROUND 1</div>
+    </header>
+
+    <div id="lantern-row" title="Lit lanterns empower Ember cards"></div>
+
+    <div id="opponent-zone">
+      <div id="opponent-portrait"></div>
+      <div id="opponent-hand"></div>
+      <div id="intent-box"></div>
+    </div>
+
+    <div id="arena">
+      <div id="played-card"></div>
+      <div id="arena-center">
+        <div id="turn-banner">YOUR TURN</div>
+        <div id="combo-meter"></div>
+      </div>
+      <div id="log-box"></div>
+    </div>
+
+    <div id="player-bar">
+      <div id="player-life"></div>
+      <div id="candle-energy"></div>
+      <div id="deck-counts"></div>
+      <button id="btn-end" class="big-btn small">End turn &#9654;</button>
+    </div>
+    <div id="player-hand"></div>
+    <div id="floaters"></div>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <div id="end-lanterns"></div>
+    <h2 id="end-title">VICTORY</h2>
+    <p id="end-sub"></p>
+    <div id="score-breakdown"></div>
+    <div id="reward-zone">
+      <p id="reward-label">Choose 1 card to add to your deck</p>
+      <div id="reward-cards"></div>
+    </div>
+    <button id="btn-next" class="big-btn">Next keeper &#9654;</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
